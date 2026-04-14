@@ -1,0 +1,77 @@
+class Queue {
+  constructor() {
+    this.items = [];
+  }
+
+  enqueue(item) {
+    this.items.push(item);
+  }
+
+  dequeue() {
+    if (this.isEmpty()) {
+      return null;
+    }
+    return this.items.shift();
+  }
+
+  peek() {
+    if (this.isEmpty()) {
+      return null;
+    }
+    return this.items[0];
+  }
+
+  isEmpty() {
+    return this.items.length === 0;
+  }
+
+  printQueue() {
+    console.log("Current Queue:");
+    this.items.forEach((job, index) => {
+      console.log(`${index + 1}. ${job.name} - ${job.pages} pages`);
+    });
+  }
+}
+
+class PrinterQueue {
+  constructor() {
+    this.queue = new Queue();
+  }
+
+  addJob(name, pages) {
+    const job = { name, pages };
+    this.queue.enqueue(job);
+    console.log(`Added job: ${name} (${pages} pages)`);
+  }
+
+  processJob() {
+    if (this.queue.isEmpty()) {
+      console.log("No jobs to process.");
+      return;
+    }
+
+    const job = this.queue.dequeue();
+    console.log(`Processing job: ${job.name} (${job.pages} pages)`);
+  }
+
+  printQueue() {
+    this.queue.printQueue();
+  }
+}
+🧪 Testing the Printer System
+const printer = new PrinterQueue();
+
+// Add print jobs
+printer.addJob("Alice", 10);
+printer.addJob("Bob", 5);
+printer.addJob("Charlie", 20);
+
+// Show queue
+printer.printQueue();
+
+// Process jobs
+printer.processJob();
+printer.processJob();
+
+// Show remaining queue
+printer.printQueue();
